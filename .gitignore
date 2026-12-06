@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# Dataset files
+*.csv
+*.xlsx
+*.parquet
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
