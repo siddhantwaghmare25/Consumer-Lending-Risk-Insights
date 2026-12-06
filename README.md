@@ -20,7 +20,7 @@ The analysis uses three datasets:
 - **Previous Loans Dataset:** Contains historical loan application and contract information.
 - **Metadata Dataset:** Provides descriptions of dataset variables.
 
-The datasets are not included in this repository. They must be obtained from the authorised source before running the notebook.
+The datasets are not included in this repository. They must be obtained from the authorised source before running the project.
 
 Expected filenames:
 
@@ -50,6 +50,24 @@ Expected filenames:
 8. Correlation analysis
 9. Statistical hypothesis testing
 10. Findings and business recommendations
+
+## Data Cleaning
+
+The project includes a separate Python script, `data_cleaning.py`, which performs the following operations:
+
+- Creates cleaned copies of the original applicant and previous-loan datasets.
+- Replaces special employment and date values (`365243`) with missing values.
+- Removes two interest-rate columns with extremely high missingness from the previous-loan dataset.
+- Saves the cleaned datasets separately.
+
+The script generates:
+
+- `applicants_clean.csv`
+- `previous_loans_clean.csv`
+
+The original datasets remain unchanged. The metadata dataset is retained as a reference and is not transformed by the cleaning script.
+
+The EDA notebook also documents and performs the cleaning and preparation steps as part of the full analysis workflow.
 
 ## Key Areas of Analysis
 
@@ -90,17 +108,25 @@ These findings represent associations in the analysed data and do not establish 
 
 ## Project Deliverables
 
-- Exploratory Data Analysis Jupyter Notebook
-- Consumer Lending Credit Policy Strategy Report
+- Exploratory Data Analysis Jupyter Notebook (`Consumer_Lending_EDA.ipynb`)
+- Python Data Cleaning Script (`data_cleaning.py`)
+- Consumer Lending Credit Policy Strategy Report (PDF)
 
 ## How to Run the Project
 
 1. Clone or download this repository.
 2. Obtain the three datasets from their authorised source.
-3. Install the required Python libraries.
-4. Update the dataset paths in the notebook to match your local environment.
-5. Open the notebook using Jupyter Notebook or JupyterLab.
-6. Run the notebook cells in sequence.
+3. Install the required Python libraries using `requirements.txt`.
+4. Place the original CSV files in the working directory.
+5. Update the dataset paths in `data_cleaning.py` to match your local environment.
+6. Run the data cleaning script:
+
+   `python data_cleaning.py`
+
+7. The script generates the two cleaned datasets.
+8. Open the EDA notebook using Jupyter Notebook or JupyterLab.
+9. Update the dataset paths in the notebook to match your local environment.
+10. Run the notebook cells in sequence.
 
 ## Disclaimer
 
